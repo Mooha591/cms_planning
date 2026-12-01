@@ -4,7 +4,7 @@
 // Incrémenter à CHAQUE déploiement qui modifie le shell (ci-dessous) ou le SW
 // lui-même : le changement de nom déclenche la purge des anciens caches dans
 // `activate` et force le re-téléchargement de la coquille.
-const CACHE = "kyzenday-shell-v2";
+const CACHE = "kyzenday-shell-v3";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -52,4 +52,14 @@ self.addEventListener("fetch", (event) => {
       ),
     );
   }
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || "/", self.location.origin).href;
+  event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+    const existing = windows.find((client) => new URL(client.url).origin === self.location.origin);
+    if (existing) return existing.navigate(url).then((client) => client?.focus());
+    return clients.openWindow(url);
+  }));
 });

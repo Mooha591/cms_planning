@@ -13,6 +13,8 @@ import {
   Upload,
   HardDriveDownload,
   CloudUpload,
+  Sparkles,
+  ChevronRight,
 } from "lucide-react";
 import { useEntries } from "../context/EntriesContext";
 import { useAuth } from "../context/AuthContext";
@@ -241,6 +243,26 @@ export default function HomePage() {
           </p>
         </div>
       </header>
+
+      {entries.length > 0 && (
+        <button
+          onClick={() => navigate("/bilan")}
+          className="group mb-6 flex w-full items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 px-4 py-3 text-left shadow-md shadow-teal-900/20 transition hover:shadow-lg"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+            <Sparkles size={20} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-white">
+              Ton année {new Date().getFullYear()} en chiffres
+            </span>
+            <span className="block text-xs text-white/80">
+              Heures, jours, km, records — ton bilan animé
+            </span>
+          </span>
+          <ChevronRight size={20} className="shrink-0 text-white/80 transition group-hover:translate-x-0.5" />
+        </button>
+      )}
 
       {localBackup.length > 0 && (
         <div className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 p-4 dark:border-teal-800 dark:bg-teal-950/30">
